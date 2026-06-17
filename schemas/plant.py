@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, Field, field_validator, model_validator, ConfigDict
 
@@ -10,9 +9,9 @@ from enums.plant import DifficultyLevel
 
 class CreatePlant(BaseModel):
     name: str = Field(min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
-    scientific_name: Optional[str] = Field(default=None, min_length=3, max_length=100)
-    category_id: Optional[int] = Field(default=None)
+    description: str | None = Field(default=None, min_length=3, max_length=500)
+    scientific_name: str | None = Field(default=None, min_length=3, max_length=100)
+    category_id: int | None = Field(default=None)
 
     price: float = Field(gt=0)
     stock_quantity: int = Field(ge=0)
@@ -21,21 +20,21 @@ class CreatePlant(BaseModel):
     difficulty_level: DifficultyLevel = Field(default=DifficultyLevel.EASY)
     is_indoor: bool = Field(default=False)
     is_available: bool = Field(default=True)
-    image_url: Optional[str] = Field(default=None)
+    image_url: str | None = Field(default=None)
 
 
 class UpdatePlant(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
-    scientific_name: Optional[str] = Field(default=None, min_length=3, max_length=100)
-    category_id: Optional[int] = Field(default=None)
-    price: Optional[float] = Field(default=None, gt=0)
-    stock_quantity: Optional[int] = Field(default=None, ge=0)
-    low_stock_threshold: Optional[int] = Field(default=None, ge=0)
-    difficulty_level: Optional[DifficultyLevel] = Field(default=None)
-    is_indoor: Optional[bool] = Field(default=None)
-    is_available: Optional[bool] = Field(default=None)
-    image_url: Optional[str] = Field(default=None)
+    name: str | None = Field(default=None, min_length=3, max_length=100)
+    description: str | None = Field(default=None, min_length=3, max_length=500)
+    scientific_name: str | None = Field(default=None, min_length=3, max_length=100)
+    category_id: int | None = Field(default=None)
+    price: float | None = Field(default=None, gt=0)
+    stock_quantity: int | None = Field(default=None, ge=0)
+    low_stock_threshold: int | None = Field(default=None, ge=0)
+    difficulty_level: DifficultyLevel | None = Field(default=None)
+    is_indoor: bool | None = Field(default=None)
+    is_available: bool | None = Field(default=None)
+    image_url: str | None = Field(default=None)
 
     @field_validator("name", "description", "scientific_name", "image_url", mode="before")
     @classmethod
@@ -64,15 +63,15 @@ class PlantResponse(BaseModel):
 
     id: int
     name: str
-    description: Optional[str] = None
-    scientific_name: Optional[str] = None
-    category_id: Optional[int] = None
+    description: str | None = None
+    scientific_name: str | None = None
+    category_id: int | None = None
     price: float
     stock_quantity: int
     low_stock_threshold: int
     difficulty_level: DifficultyLevel
     is_indoor: bool
     is_available: bool
-    image_url: Optional[str] = None
+    image_url: str | None = None
     created_at: datetime
-    updated_at: Optional[datetime] = None
+    updated_at: datetime | None = None

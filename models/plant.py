@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-from typing import Optional
 
 from sqlmodel import SQLModel, Field
 
@@ -8,11 +7,11 @@ from enums.plant import DifficultyLevel
 
 class Plant(SQLModel, table=True):
     # ── Basic Info ────────────────────────────────────────
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     name: str = Field(min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
-    scientific_name: Optional[str] = Field(default=None, min_length=3, max_length=100)
-    category_id: Optional[int] = Field(default=None, foreign_key="category.id")
+    description: str | None = Field(default=None, min_length=3, max_length=500)
+    scientific_name: str | None = Field(default=None, min_length=3, max_length=100)
+    category_id: int | None = Field(default=None, foreign_key="category.id")
 
     # ── Pricing & Stock ───────────────────────────────────
     price: float = Field(gt=0)
@@ -23,17 +22,17 @@ class Plant(SQLModel, table=True):
     difficulty_level: DifficultyLevel = Field(default=DifficultyLevel.EASY)
     is_indoor: bool = Field(default=False)
     is_available: bool = Field(default=True)
-    image_url: Optional[str] = Field(default=None)
+    image_url: str | None = Field(default=None)
 
     # ── Timestamps ────────────────────────────────────────
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    updated_at: Optional[datetime] = Field(default=None)
+    updated_at: datetime | None = Field(default=None)
 
 
 class Category(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     name: str = Field(min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
+    description: str | None = Field(default=None, min_length=3, max_length=500)
     is_active: bool = Field(default=True)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    updated_at: Optional[datetime] = Field(default=None)
+    updated_at: datetime | None = Field(default=None)

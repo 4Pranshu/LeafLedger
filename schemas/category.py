@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -7,14 +6,14 @@ from pydantic import BaseModel, Field, ConfigDict
 # ── Request Schemas ──────────────────────────────────
 class CreateCategory(BaseModel):
     name: str = Field(min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
+    description: str | None = Field(default=None, min_length=3, max_length=500)
     is_active: bool = Field(default=True)
 
 
 class UpdateCategory(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=3, max_length=100)
-    description: Optional[str] = Field(default=None, min_length=3, max_length=500)
-    is_active: Optional[bool] = Field(default=None)
+    name: str | None = Field(default=None, min_length=3, max_length=100)
+    description: str | None = Field(default=None, min_length=3, max_length=500)
+    is_active: bool | None = Field(default=None)
 
 
 class AttachCategoryToPlant(BaseModel):
@@ -28,7 +27,7 @@ class CategoryResponse(BaseModel):
 
     id: int
     name: str
-    description: Optional[str] = None
+    description: str | None = None
     is_active: bool
     created_at: datetime
-    updated_at: Optional[datetime] = None
+    updated_at: datetime | None = None
