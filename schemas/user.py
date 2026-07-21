@@ -13,6 +13,11 @@ class CreateUser(BaseModel):
     nursery_id: int | None = None
 
 
+class LoginUser(BaseModel):
+    email: EmailStr
+    password: str
+
+
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -24,3 +29,12 @@ class UserResponse(BaseModel):
     is_active: bool
     created_at: datetime
     updated_at: datetime | None = None
+
+
+class Token(BaseModel):
+    access_token: str
+    refresh_token: str
+
+
+class RefreshRequest(BaseModel):
+    refresh_token: str

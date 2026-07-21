@@ -28,6 +28,17 @@ def create_access_token(email: str) -> str:
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
 
 
+def create_refresh_token(email: str):
+    expire = datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+    payload = {
+        "sub": email,
+        "exp": expire,
+    }
+
+    return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+
+
 def verify_token(token: str) -> str:
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, settings.ALGORITHM)

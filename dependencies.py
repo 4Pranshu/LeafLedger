@@ -11,7 +11,7 @@ security = HTTPBearer()
 
 def get_current_user(
         token: HTTPAuthorizationCredentials = Depends(security),
-        session: Session = Depends(get_session())
+        session: Session = Depends(get_session)
 ):
     email = verify_token(token.credentials)
     if not email:

@@ -8,6 +8,12 @@ class CreateNursery(BaseModel):
     email: EmailStr
 
 
+class UpdateNursery(BaseModel):
+    name: str | None = Field(default=None, min_length=3, max_length=100)
+    email: EmailStr | None = Field(default=None)
+    is_active: bool | None = Field(default=None)
+
+
 class NurseryResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
